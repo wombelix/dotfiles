@@ -57,6 +57,11 @@
   changes need none, the checks verify them. Any other exception needs a reason
   and my approval.
 - Go: always table-driven tests, even with one case.
+- Test each behavior once, in the lowest layer that owns it. A higher layer
+  tests only its own logic, with one case per branch, such as one case per
+  error mapping.
+- One test table per concern, such as results, errors or logs. A test case has
+  no flags that switch setup or checks. Such cases get their own test.
 - Test only our own code. Never write tests that only check what an external
   library, including the standard library, already does. Assume the library
   tests its own code and works as documented.
@@ -116,6 +121,24 @@
 - Compute a derived value once, store it, and reuse it for sorting and output.
 - Short line comments, only where a line needs a reason. No prose blocks. If a
   line needs a comment to explain how it works, rewrite it so it doesn't.
+
+## File size
+
+Small files are easier to read and change.
+
+- Code and test files: at most 300 lines of code, not counting blank and
+  comment-only lines. Up to 500 is fine if you state a technical reason when
+  you propose the change. Above 500, split the file.
+- A file a little above 300 may stay as it is. The next change that grows it
+  splits it first.
+- Docs and other text files: aim for at most 500 lines. Split by topic when a
+  reader needs only one part.
+- Generated code and data files do not count.
+- Split code by concern, such as read and write. Split tests by function or
+  concern into one file per topic, named in the style of the language. Shared
+  test helpers go in one helpers file per package, split by topic above 300
+  lines of code.
+- A split that only moves code is its own step, with no change in behavior.
 
 ## Facts
 
