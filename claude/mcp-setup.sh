@@ -23,3 +23,7 @@ fi
 if ! claude mcp get claude-code-docs > /dev/null 2>&1; then
   claude mcp add --transport http --scope user claude-code-docs https://code.claude.com/docs/mcp
 fi
+
+if ! claude mcp get context7 > /dev/null 2>&1; then
+  claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp/oauth
+fi
